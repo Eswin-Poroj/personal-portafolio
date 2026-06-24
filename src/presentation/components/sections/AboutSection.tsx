@@ -7,7 +7,6 @@ import { useIntersectionObserver } from '../../hooks/useIntersectionObserver';
 import { 
   Code, 
   GraduationCap, 
-  Award, 
   BookOpen, 
   Trophy, 
   Smartphone, 

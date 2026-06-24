@@ -17,8 +17,10 @@ import {
   Mail,
   CheckCircle2,
   XCircle,
+  Copy,
   type LucideIcon
 } from 'lucide-react';
+import { trackEvent } from '../../utils/analytics';
 import './ContactSection.css';
 
 export function ContactSection() {
@@ -31,32 +33,53 @@ export function ContactSection() {
     website: '', // Honeypot field
   });
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [emailCopied, setEmailCopied] = useState(false);
 
   useEffect(() => {
     const repository = new SocialLinkRepository();
     repository.getAll().then(setSocialLinks);
   }, []);
 
+  const whatsappLink = socialLinks.find((link) => link.platform.toLowerCase() === 'whatsapp');
+  const emailLink = socialLinks.find((link) => link.platform.toLowerCase() === 'email');
+  const receiverEmail = (emailLink?.url ?? 'mailto:eswinstuardporojcastro@gmail.com').replace('mailto:', '');
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(receiverEmail);
+      setEmailCopied(true);
+      trackEvent('contact_copy_email', { source: 'contact_section' });
+      setTimeout(() => setEmailCopied(false), 2500);
+    } catch {
+      setStatus('error');
+    }
+  };
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
 
     // Honeypot check
     if (formState.website) {
-      console.log('Spam detected');
+      trackEvent('contact_spam_detected', { source: 'honeypot' });
       return;
     }
 
     setStatus('loading');
+    trackEvent('contact_submit_attempt', { source: 'contact_form' });
 
-    // Simular envío (reemplazar con API real)
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+    const subject = `Nuevo proyecto desde portafolio - ${formState.name}`;
+    const body = [
+      `Nombre: ${formState.name}`,
+      `Email: ${formState.email}`,
+      '',
+      'Mensaje:',
+      formState.message,
+    ].join('\n');
 
-    // TODO: Integrar con backend serverless
-    console.log('Form data:', {
-      name: formState.name,
-      email: formState.email,
-      message: formState.message,
-    });
+    const mailtoUrl = `mailto:${receiverEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    window.location.href = mailtoUrl;
+    trackEvent('contact_submit_mailto_opened', { source: 'contact_form' });
 
     setStatus('success');
     setFormState({ name: '', email: '', message: '', website: '' });
@@ -88,6 +111,11 @@ export function ContactSection() {
         <div className={`contact-content ${isVisible ? 'visible' : ''}`}>
           {/* Contact Form */}
           <div className="contact-form-wrapper">
+            <div className="contact-form-intro">
+              <h3>Cuentame tu idea</h3>
+              <p>Te respondere por correo en menos de 24 horas con una propuesta inicial.</p>
+            </div>
+
             <form onSubmit={handleSubmit} className="contact-form">
               <div className="form-group">
                 <label htmlFor="name" className="form-label">
@@ -164,17 +192,38 @@ export function ContactSection() {
                 className="btn-submit"
                 disabled={status === 'loading'}
               >
-                {status === 'loading' ? 'Enviando...' : 'Enviar Mensaje'}
+                {status === 'loading' ? 'Abriendo correo...' : 'Enviar Propuesta'}
               </button>
 
+              <p className="form-helper">
+                Este formulario abre tu cliente de correo con el mensaje prellenado.
+              </p>
+
+              <div className="form-fallback-actions" aria-label="acciones de respaldo">
+                <button type="button" className="fallback-action-btn" onClick={copyEmail}>
+                  <Copy size={18} strokeWidth={2} />
+                  <span>{emailCopied ? 'Email copiado' : 'Copiar email'}</span>
+                </button>
+                {emailLink && (
+                  <a
+                    href={emailLink.url}
+                    className="fallback-action-btn"
+                    onClick={() => trackEvent('contact_direct_email_click', { source: 'form_fallback' })}
+                  >
+                    <Mail size={18} strokeWidth={2} />
+                    <span>Abrir email directo</span>
+                  </a>
+                )}
+              </div>
+
               {status === 'success' && (
-                <div className="form-message success">
-                  <CheckCircle2 size={20} strokeWidth={2} /> ¡Mensaje enviado! Te responderé pronto.
+                <div className="form-message success" role="status" aria-live="polite">
+                  <CheckCircle2 size={20} strokeWidth={2} /> Correo preparado correctamente. Solo confirma el envio.
                 </div>
               )}
 
               {status === 'error' && (
-                <div className="form-message error">
+                <div className="form-message error" role="alert" aria-live="assertive">
                   <XCircle size={20} strokeWidth={2} /> Error al enviar. Intenta de nuevo.
                 </div>
               )}
@@ -184,6 +233,32 @@ export function ContactSection() {
           {/* Social Links */}
           <div className="contact-info">
             <h3 className="contact-info-title">O encuéntrame en:</h3>
+
+            <div className="contact-quick-actions">
+              {whatsappLink && (
+                <a
+                  href={whatsappLink.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="quick-action quick-action-whatsapp"
+                  onClick={() => trackEvent('contact_whatsapp_click', { source: 'quick_action' })}
+                >
+                  <MessageCircle size={20} strokeWidth={2} />
+                  <span>WhatsApp Directo</span>
+                </a>
+              )}
+              {emailLink && (
+                <a
+                  href={emailLink.url}
+                  className="quick-action quick-action-email"
+                  onClick={() => trackEvent('contact_direct_email_click', { source: 'quick_action' })}
+                >
+                  <Mail size={20} strokeWidth={2} />
+                  <span>Email Directo</span>
+                </a>
+              )}
+            </div>
+
             <div className="contact-social-links">
               {socialLinks.map((link) => {
                 // Use the 'icon' field from mockData, not 'platform'

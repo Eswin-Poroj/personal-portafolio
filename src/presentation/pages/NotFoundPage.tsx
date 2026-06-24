@@ -3,9 +3,15 @@
  */
 
 import { Link } from 'react-router-dom';
+import { usePageMeta } from '../hooks/usePageMeta';
 import './NotFoundPage.css';
 
 export default function NotFoundPage() {
+  usePageMeta({
+    title: '404 | Pagina no encontrada - Eswin Poroj',
+    description: 'La pagina solicitada no existe. Regresa al inicio del portafolio de Eswin Poroj.',
+  });
+
   return (
     <div className="not-found">
       <div className="container section">

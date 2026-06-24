@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Replace with your production domain when publishing
+Sitemap: https://eswinporoj.dev/sitemap.xml

@@ -3,11 +3,12 @@
  * Displays community events, conferences, talks with image gallery and lightbox
  */
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useIntersectionObserver } from '../../hooks/useIntersectionObserver';
 import { eventsData } from '../../../infrastructure/data/mockData';
 import type { Event } from '../../../domain/entities/Event';
 import { Trophy, Mic, Wrench, Users, Calendar } from 'lucide-react';
+import { trackEvent } from '../../utils/analytics';
 import styles from '../../styles/sections/CommunitySection.module.css';
 
 export function CommunitySection() {
@@ -15,6 +16,9 @@ export function CommunitySection() {
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
   const [lightboxIndex, setLightboxIndex] = useState<number>(0);
+  const lightboxRef = useRef<HTMLDivElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const previousFocusedElementRef = useRef<HTMLElement | null>(null);
 
   // Sort events by date (most recent first)
   const sortedEvents = [...eventsData].sort((a, b) => b.date.getTime() - a.date.getTime());
@@ -23,11 +27,13 @@ export function CommunitySection() {
     setSelectedEvent(event);
     setLightboxImage(event.images?.[imageIndex] || null);
     setLightboxIndex(imageIndex);
+    trackEvent('community_lightbox_open', { eventId: event.id, imageIndex });
   };
 
   const closeLightbox = () => {
     setLightboxImage(null);
     setSelectedEvent(null);
+    trackEvent('community_lightbox_close', { source: 'close_action' });
   };
 
   const nextImage = () => {
@@ -35,6 +41,7 @@ export function CommunitySection() {
     const nextIndex = (lightboxIndex + 1) % selectedEvent.images.length;
     setLightboxIndex(nextIndex);
     setLightboxImage(selectedEvent.images[nextIndex]);
+    trackEvent('community_lightbox_next', { eventId: selectedEvent.id, imageIndex: nextIndex });
   };
 
   const prevImage = () => {
@@ -42,6 +49,7 @@ export function CommunitySection() {
     const prevIndex = (lightboxIndex - 1 + selectedEvent.images.length) % selectedEvent.images.length;
     setLightboxIndex(prevIndex);
     setLightboxImage(selectedEvent.images[prevIndex]);
+    trackEvent('community_lightbox_prev', { eventId: selectedEvent.id, imageIndex: prevIndex });
   };
 
   const getEventTypeIcon = (type: Event['type']) => {
@@ -72,13 +80,61 @@ export function CommunitySection() {
     }
   };
 
-  // Handle keyboard navigation for lightbox
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (!lightboxImage) return;
-    if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowRight') nextImage();
-    if (e.key === 'ArrowLeft') prevImage();
-  };
+  useEffect(() => {
+    if (!lightboxImage || !selectedEvent) return;
+
+    previousFocusedElementRef.current = document.activeElement as HTMLElement;
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    requestAnimationFrame(() => {
+      closeButtonRef.current?.focus();
+    });
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeLightbox();
+      }
+
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        nextImage();
+      }
+
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        prevImage();
+      }
+
+      if (event.key === 'Tab' && lightboxRef.current) {
+        const focusable = lightboxRef.current.querySelectorAll<HTMLElement>(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        );
+
+        if (focusable.length === 0) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = originalOverflow;
+      previousFocusedElementRef.current?.focus();
+    };
+  }, [lightboxImage, selectedEvent, lightboxIndex]);
 
   return (
     <section
@@ -234,15 +290,17 @@ export function CommunitySection() {
       {/* Lightbox Modal */}
       {lightboxImage && selectedEvent && (
         <div
+          ref={lightboxRef}
           className={styles.lightbox}
           onClick={closeLightbox}
-          onKeyDown={handleKeyDown}
           role="dialog"
           aria-modal="true"
-          aria-label="Galería de imágenes"
+          aria-labelledby="community-lightbox-title"
+          aria-describedby="community-lightbox-description"
           tabIndex={-1}
         >
           <button
+            ref={closeButtonRef}
             className={styles.lightboxClose}
             onClick={closeLightbox}
             aria-label="Cerrar galería"
@@ -287,8 +345,8 @@ export function CommunitySection() {
               alt={`${selectedEvent.title} - imagen ${lightboxIndex + 1}`}
             />
             <div className={styles.lightboxInfo}>
-              <h3>{selectedEvent.title}</h3>
-              <p>
+              <h3 id="community-lightbox-title">{selectedEvent.title}</h3>
+              <p id="community-lightbox-description">
                 {lightboxIndex + 1} / {selectedEvent.images?.length || 0}
               </p>
             </div>

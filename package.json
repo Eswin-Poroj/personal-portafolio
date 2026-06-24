@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "prebuild": "npm run check:contrast",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview"

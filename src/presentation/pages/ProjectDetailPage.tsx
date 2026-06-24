@@ -8,6 +8,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import type { Project } from '../../domain/entities/Project';
 import { ProjectRepository } from '../../infrastructure/repositories/ProjectRepository';
 import { LoadingSpinner } from '../components/common/LoadingSpinner';
+import { usePageMeta } from '../hooks/usePageMeta';
 import { ArrowLeft, Github, ExternalLink } from 'lucide-react';
 import './ProjectDetailPage.css';
 
@@ -16,6 +17,15 @@ export default function ProjectDetailPage() {
   const navigate = useNavigate();
   const [project, setProject] = useState<Project | null>(null);
   const [loading, setLoading] = useState(true);
+
+  usePageMeta({
+    title: project
+      ? `${project.title} | Proyecto - Eswin Poroj`
+      : 'Proyecto | Eswin Poroj',
+    description: project
+      ? project.longDescription || project.description
+      : 'Explora proyectos reales de desarrollo full-stack e inteligencia artificial aplicada.',
+  });
 
   useEffect(() => {
     if (!id) return;

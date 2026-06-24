@@ -57,7 +57,9 @@ export function Navigation() {
     setIsOpen(false);
   }, [location]);
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const getSectionRoute = (href: string) => (location.pathname === '/' ? href : `/${href}`);
+
+  const handleNavClick = (e: React.MouseEvent<HTMLElement>, href: string) => {
     if (location.pathname !== '/' && href.startsWith('#')) {
       return; // Let the Link handle navigation to home
     }
@@ -88,7 +90,7 @@ export function Navigation() {
               return (
                 <li key={item.href}>
                   <Link
-                    to={location.pathname === '/' ? item.href : `/${item.href}`}
+                    to={getSectionRoute(item.href)}
                     className="nav-link"
                     onClick={(e) => handleNavClick(e, item.href)}
                   >
@@ -103,10 +105,14 @@ export function Navigation() {
           </ul>
 
           {/* Contact CTA Button */}
-          <a href="#contact" className="nav-cta desktop-only">
+          <Link
+            to={getSectionRoute('#contact')}
+            className="nav-cta desktop-only"
+            onClick={(e) => handleNavClick(e, '#contact')}
+          >
             <Mail size={16} strokeWidth={2.5} />
             <span>Contacto</span>
-          </a>
+          </Link>
 
           {/* Theme Toggle & Hamburger */}
           <div className="nav-actions">
@@ -139,7 +145,7 @@ export function Navigation() {
               return (
                 <li key={item.href}>
                   <Link
-                    to={location.pathname === '/' ? item.href : `/${item.href}`}
+                    to={getSectionRoute(item.href)}
                     className="mobile-nav-link"
                     onClick={(e) => handleNavClick(e, item.href)}
                   >
@@ -152,12 +158,19 @@ export function Navigation() {
               );
             })}
             <li>
-              <a href="#contact" className="mobile-nav-link mobile-nav-cta" onClick={() => setIsOpen(false)}>
+              <Link
+                to={getSectionRoute('#contact')}
+                className="mobile-nav-link mobile-nav-cta"
+                onClick={(e) => {
+                  handleNavClick(e, '#contact');
+                  setIsOpen(false);
+                }}
+              >
                 <span className="mobile-nav-icon">
                   <Mail size={20} strokeWidth={2} />
                 </span>
                 <span>Contacto</span>
-              </a>
+              </Link>
             </li>
           </ul>
         </div>
