@@ -68,7 +68,7 @@ export function Footer() {
 
           {/* Copyright */}
           <p className="copyright">
-            © {new Date().getFullYear()} Eswin Poroj. Desarrollado con <Heart size={16} strokeWidth={2} style={{ display: 'inline', verticalAlign: 'middle', color: 'var(--color-primary)' }} /> usando Claude Code.
+            © {new Date().getFullYear()} Eswin Poroj. Disenado y construido con <Heart size={16} strokeWidth={2} style={{ display: 'inline', verticalAlign: 'middle', color: 'var(--color-primary)' }} /> en Guatemala.
           </p>
 
           {/* Quick Info */}

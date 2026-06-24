@@ -1,0 +1,16 @@
+{
+  "name": "Eswin Poroj - Portfolio",
+  "short_name": "Eswin Portfolio",
+  "description": "Portafolio profesional de Eswin Poroj: Full-Stack Developer y AI Builder.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4efe8",
+  "theme_color": "#ad4d25",
+  "icons": [
+    {
+      "src": "/vite.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

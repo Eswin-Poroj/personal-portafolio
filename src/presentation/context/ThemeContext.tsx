@@ -14,15 +14,18 @@ export interface ThemeContextType {
 }
 
 export const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
+const THEME_STORAGE_KEY = 'theme';
 
 interface ThemeProviderProps {
   children: ReactNode;
 }
 
 export function ThemeProvider({ children }: ThemeProviderProps) {
+  const hasSavedPreference = () => localStorage.getItem(THEME_STORAGE_KEY) !== null;
+
   const [theme, setTheme] = useState<Theme>(() => {
     // Check localStorage first
-    const saved = localStorage.getItem('theme') as Theme | null;
+    const saved = localStorage.getItem(THEME_STORAGE_KEY) as Theme | null;
     if (saved) return saved;
 
     // Check system preference
@@ -31,28 +34,37 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
     }
     return 'light';
   });
+  const [isUserPreference, setIsUserPreference] = useState<boolean>(hasSavedPreference);
 
   useEffect(() => {
     // Apply theme to document
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('theme', theme);
-  }, [theme]);
+
+    if (isUserPreference) {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    }
+  }, [theme, isUserPreference]);
 
   useEffect(() => {
     // Listen for system theme changes
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
     const handleChange = (e: MediaQueryListEvent) => {
-      if (!localStorage.getItem('theme')) {
+      if (!isUserPreference) {
         setTheme(e.matches ? 'dark' : 'light');
       }
     };
 
     mediaQuery.addEventListener('change', handleChange);
     return () => mediaQuery.removeEventListener('change', handleChange);
-  }, []);
+  }, [isUserPreference]);
 
   const toggleTheme = () => {
-    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+    setTheme((prev) => {
+      const nextTheme = prev === 'light' ? 'dark' : 'light';
+      localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+      return nextTheme;
+    });
+    setIsUserPreference(true);
   };
 
   return (

@@ -5,6 +5,7 @@
 
 import { Link } from 'react-router-dom';
 import type { Project } from '../../../domain/entities/Project';
+import { trackEvent } from '../../utils/analytics';
 import './ProjectCard.css';
 
 interface ProjectCardProps {
@@ -13,18 +14,33 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project, index }: ProjectCardProps) {
+  const statusLabel: Record<Project['status'], string> = {
+    completed: 'Completado',
+    'in-progress': 'En curso',
+    concept: 'Concepto',
+  };
+
+  const keyFocus = (project.engineeredFor ?? []).slice(0, 2);
+
   return (
     <article
       className="project-card"
       style={{ animationDelay: `${index * 0.1}s` }}
     >
-      <Link to={`/projects/${project.id}`} className="project-card-link">
+      <Link
+        to={`/projects/${project.id}`}
+        className="project-card-link"
+        onClick={() => trackEvent('project_card_click', { projectId: project.id, title: project.title })}
+      >
         <div className="project-image-wrapper">
           <img
             src={project.imageUrl}
             alt={project.title}
             className="project-image"
             loading="lazy"
+            onError={(event) => {
+              event.currentTarget.src = '/assets/images/events/devfest-1.webp';
+            }}
           />
           {project.featured && (
             <span className="project-featured-badge">⭐ Destacado</span>
@@ -46,6 +62,18 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           </div>
 
           <p className="project-description">{project.description}</p>
+
+          <div className="project-insights" aria-label="foco tecnico">
+            {keyFocus.length > 0 ? (
+              keyFocus.map((focus) => (
+                <span key={focus} className="project-insight-tag">
+                  {focus}
+                </span>
+              ))
+            ) : (
+              <span className="project-insight-tag">Producto digital</span>
+            )}
+          </div>
 
           <div className="project-technologies">
             {project.technologies.slice(0, 4).map((tech) => (
@@ -70,12 +98,15 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           )}
 
           <div className="project-footer">
-            <span className="project-date">
-              {new Date(project.date).toLocaleDateString('es-GT', {
-                year: 'numeric',
-                month: 'short',
-              })}
-            </span>
+            <div className="project-meta">
+              <span className="project-date">
+                {new Date(project.date).toLocaleDateString('es-GT', {
+                  year: 'numeric',
+                  month: 'short',
+                })}
+              </span>
+              <span className={`project-status ${project.status}`}>{statusLabel[project.status]}</span>
+            </div>
             <span className="project-cta">Ver detalles →</span>
           </div>
         </div>

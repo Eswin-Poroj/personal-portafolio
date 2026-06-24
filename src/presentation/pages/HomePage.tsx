@@ -11,8 +11,15 @@ import { SkillsSection } from '../components/sections/SkillsSection';
 import { AwardsSection } from '../components/sections/AwardsSection';
 import { CommunitySection } from '../components/sections/CommunitySection';
 import { ContactSection } from '../components/sections/ContactSection';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 export default function HomePage() {
+  usePageMeta({
+    title: 'Eswin Poroj | Full-Stack Developer + AI Builder',
+    description:
+      'Portafolio profesional con proyectos reales en React, FastAPI, automatizaciones y agentes de IA orientados a negocio.',
+  });
+
   return (
     <>
       <HeroSection />

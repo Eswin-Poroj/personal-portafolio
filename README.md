@@ -82,6 +82,19 @@ npm run build
 npm run preview
 ```
 
+## 📈 Analytics (Opcional)
+
+Puedes activar analitica sin tocar el codigo agregando variables de entorno en tu `.env.local`:
+
+```bash
+VITE_GA_MEASUREMENT_ID=G-XXXXXXXXXX
+VITE_PLAUSIBLE_DOMAIN=tu-dominio.com
+```
+
+- Si defines `VITE_GA_MEASUREMENT_ID`, se carga Google Analytics 4.
+- Si defines `VITE_PLAUSIBLE_DOMAIN`, se carga Plausible.
+- Si no defines ninguna, el sitio funciona normal sin analitica.
+
 ## 📁 Estructura del Proyecto (Clean Architecture)
 
 ```
