@@ -1,29 +1,17 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const globalsCssPath = path.resolve('src/presentation/styles/globals.css');
+const tokensCssPath = path.resolve('src/presentation/styles/tokens.css');
 
 const requirements = [
-  // Light mode text readability
-  { name: 'Light text-primary on bg-primary', fg: '--color-text-primary', bg: '--color-bg-primary', theme: 'light', min: 4.5 },
-  { name: 'Light text-secondary on bg-primary', fg: '--color-text-secondary', bg: '--color-bg-primary', theme: 'light', min: 4.5 },
-  { name: 'Light text-tertiary on bg-primary', fg: '--color-text-tertiary', bg: '--color-bg-primary', theme: 'light', min: 4.5 },
-  { name: 'Light text-primary on bg-elevated', fg: '--color-text-primary', bg: '--color-bg-elevated', theme: 'light', min: 4.5 },
-  { name: 'Light text-secondary on bg-elevated', fg: '--color-text-secondary', bg: '--color-bg-elevated', theme: 'light', min: 4.5 },
-
-  // Light mode accent safety
-  { name: 'Light primary on bg-elevated', fg: '--color-primary', bg: '--color-bg-elevated', theme: 'light', min: 4.5 },
-  { name: 'Light secondary on bg-elevated', fg: '--color-secondary', bg: '--color-bg-elevated', theme: 'light', min: 4.5 },
-
-  // Dark mode text readability
-  { name: 'Dark text-primary on bg-primary', fg: '--color-text-primary', bg: '--color-bg-primary', theme: 'dark', min: 4.5 },
-  { name: 'Dark text-secondary on bg-primary', fg: '--color-text-secondary', bg: '--color-bg-primary', theme: 'dark', min: 4.5 },
-  { name: 'Dark text-tertiary on bg-primary', fg: '--color-text-tertiary', bg: '--color-bg-primary', theme: 'dark', min: 4.5 },
-  { name: 'Dark text-primary on bg-elevated', fg: '--color-text-primary', bg: '--color-bg-elevated', theme: 'dark', min: 4.5 },
-
-  // Dark mode accent safety
-  { name: 'Dark accent on bg-elevated', fg: '--color-accent', bg: '--color-bg-elevated', theme: 'dark', min: 4.5 },
-  { name: 'Dark secondary on bg-elevated', fg: '--color-secondary', bg: '--color-bg-elevated', theme: 'dark', min: 4.5 },
+  { name: 'Text on bg', fg: '--text', bg: '--bg', min: 4.5 },
+  { name: 'Muted text on bg', fg: '--text-muted', bg: '--bg', min: 4.5 },
+  { name: 'Muted text on raised (hover rows, chat)', fg: '--text-muted', bg: '--bg-raised', min: 4.5 },
+  { name: 'Text on chat bubble', fg: '--text', bg: '--bg-bubble', min: 4.5 },
+  { name: 'Accent text on bg', fg: '--accent', bg: '--bg', min: 4.5 },
+  { name: 'Accent text on raised', fg: '--accent', bg: '--bg-raised', min: 4.5 },
+  { name: 'Button ink on accent', fg: '--accent-ink', bg: '--accent', min: 4.5 },
+  { name: 'Focus ring on bg (non-text)', fg: '--focus', bg: '--bg', min: 3 },
 ];
 
 function parseCssVariables(cssContent, selectorRegex) {
@@ -96,17 +84,13 @@ function contrastRatio(hexA, hexB) {
 }
 
 function main() {
-  if (!fs.existsSync(globalsCssPath)) {
-    console.error(`Could not find globals file: ${globalsCssPath}`);
+  if (!fs.existsSync(tokensCssPath)) {
+    console.error(`Could not find globals file: ${tokensCssPath}`);
     process.exit(1);
   }
 
-  const css = fs.readFileSync(globalsCssPath, 'utf8');
-  const lightVars = parseCssVariables(css, /:root\s*\{([\s\S]*?)\}/i);
-  const darkVars = {
-    ...lightVars,
-    ...parseCssVariables(css, /\[data-theme=['\"]dark['\"]\]\s*\{([\s\S]*?)\}/i),
-  };
+  const css = fs.readFileSync(tokensCssPath, 'utf8');
+  const vars = parseCssVariables(css, /:root\s*\{([\s\S]*?)\}/i);
 
   let failures = 0;
 
@@ -114,7 +98,7 @@ function main() {
   console.log('===================');
 
   for (const req of requirements) {
-    const source = req.theme === 'dark' ? darkVars : lightVars;
+    const source = vars;
     const fg = normalizeHex(source[req.fg]);
     const bg = normalizeHex(source[req.bg]);
 

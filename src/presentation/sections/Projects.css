@@ -1,0 +1,71 @@
+.projects {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+/* The row lights up under the pointer: feedback that the whole row opens the project. */
+.project {
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  margin-inline: calc(-1 * var(--space-4));
+  border-radius: var(--radius-bubble);
+  transition: background-color 150ms;
+}
+
+.project:hover {
+  background: var(--bg-raised);
+}
+
+.project:has(:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.project__title a:focus-visible {
+  outline: none;
+}
+
+.project__context {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  font-size: var(--step--2);
+}
+
+.project__live {
+  padding: 0 var(--space-2);
+  border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.project__title {
+  font-size: var(--step-1);
+}
+
+.project__title a {
+  text-decoration: none;
+}
+
+.project__title a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.project:hover .project__title a {
+  color: var(--accent);
+}
+
+.project__summary {
+  max-width: var(--measure);
+  font-size: var(--step--1);
+}

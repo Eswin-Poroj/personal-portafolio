@@ -1,0 +1,44 @@
+.contact__lead {
+  max-width: var(--measure);
+}
+
+.contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.contact__status {
+  min-height: 1.5em;
+  margin-top: var(--space-2);
+  font-size: var(--step--2);
+}
+
+.contact__links {
+  display: grid;
+  margin-top: var(--space-4);
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+  font-size: var(--step--1);
+}
+
+.contact__links li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.contact__label {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* The address is long; on a narrow phone it may break rather than overflow. */
+.contact__links a {
+  overflow-wrap: anywhere;
+}
