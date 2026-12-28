@@ -1,0 +1,51 @@
+/*
+ * Design tokens: "bosque" (forest) theme.
+ * Deep green ground instead of black, one jade accent for everything interactive.
+ * scripts/check-contrast.mjs reads the :root block below.
+ */
+
+:root {
+  --bg: #112520;
+  --bg-raised: #173129;
+  --bg-bubble: #1e3d33;
+  --line: #24403a;
+  --text: #e6eeea;
+  --text-muted: #9db2a8;
+  --accent: #5ed3a8;
+  --accent-ink: #0b1a16;
+  --focus: #5ed3a8;
+
+  /* One family, used at clearly different weights and sizes */
+  --font: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Scale: 14 · 16 · 17 · 20 · 24 · 32 · 44 px */
+  --step--2: 0.875rem;
+  --step--1: 1rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: 1.5rem;
+  --step-3: 2rem;
+  --step-4: clamp(2.25rem, 6vw, 2.75rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2.25rem;
+  --space-7: 3.5rem;
+  --space-8: 6rem;
+
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+  --max-width: 76rem;
+  --measure: 36rem;
+
+  /* Radius follows hierarchy: panels > bubbles > controls */
+  --radius-panel: 20px;
+  --radius-bubble: 16px;
+  --radius-control: 10px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  color-scheme: dark;
+}

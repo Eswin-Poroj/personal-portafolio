@@ -1,23 +1,87 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://eswinporoj.dev/</loc>
-    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eswinporoj.dev/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eswinporoj.dev/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eswinporoj.dev/" />
   </url>
   <url>
-    <loc>https://eswinporoj.dev/projects/1</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://eswinporoj.dev/en</loc>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eswinporoj.dev/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eswinporoj.dev/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eswinporoj.dev/" />
   </url>
   <url>
-    <loc>https://eswinporoj.dev/projects/2</loc>
-    <changefreq>monthly</changefreq>
+    <loc>https://eswinporoj.dev/proyectos/plataforma-whatsapp-micoope</loc>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eswinporoj.dev/proyectos/plataforma-whatsapp-micoope" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eswinporoj.dev/en/projects/plataforma-whatsapp-micoope" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eswinporoj.dev/proyectos/plataforma-whatsapp-micoope" />
   </url>
   <url>
-    <loc>https://eswinporoj.dev/projects/3</loc>
-    <changefreq>monthly</changefreq>
+    <loc>https://eswinporoj.dev/en/projects/plataforma-whatsapp-micoope</loc>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eswinporoj.dev/proyectos/plataforma-whatsapp-micoope" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eswinporoj.dev/en/projects/plataforma-whatsapp-micoope" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eswinporoj.dev/proyectos/plataforma-whatsapp-micoope" />
+  </url>
+  <url>
+    <loc>https://eswinporoj.dev/proyectos/ai-builders-xela-2026</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eswinporoj.dev/proyectos/ai-builders-xela-2026" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eswinporoj.dev/en/projects/ai-builders-xela-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eswinporoj.dev/proyectos/ai-builders-xela-2026" />
+  </url>
+  <url>
+    <loc>https://eswinporoj.dev/en/projects/ai-builders-xela-2026</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eswinporoj.dev/proyectos/ai-builders-xela-2026" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eswinporoj.dev/en/projects/ai-builders-xela-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eswinporoj.dev/proyectos/ai-builders-xela-2026" />
+  </url>
+  <url>
+    <loc>https://eswinporoj.dev/proyectos/logistock</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eswinporoj.dev/proyectos/logistock" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eswinporoj.dev/en/projects/logistock" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eswinporoj.dev/proyectos/logistock" />
+  </url>
+  <url>
+    <loc>https://eswinporoj.dev/en/projects/logistock</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eswinporoj.dev/proyectos/logistock" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eswinporoj.dev/en/projects/logistock" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eswinporoj.dev/proyectos/logistock" />
+  </url>
+  <url>
+    <loc>https://eswinporoj.dev/proyectos/agente-rag</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eswinporoj.dev/proyectos/agente-rag" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eswinporoj.dev/en/projects/agente-rag" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eswinporoj.dev/proyectos/agente-rag" />
+  </url>
+  <url>
+    <loc>https://eswinporoj.dev/en/projects/agente-rag</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eswinporoj.dev/proyectos/agente-rag" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eswinporoj.dev/en/projects/agente-rag" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eswinporoj.dev/proyectos/agente-rag" />
+  </url>
+  <url>
+    <loc>https://eswinporoj.dev/proyectos/app-worldskills</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eswinporoj.dev/proyectos/app-worldskills" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eswinporoj.dev/en/projects/app-worldskills" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eswinporoj.dev/proyectos/app-worldskills" />
+  </url>
+  <url>
+    <loc>https://eswinporoj.dev/en/projects/app-worldskills</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eswinporoj.dev/proyectos/app-worldskills" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eswinporoj.dev/en/projects/app-worldskills" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eswinporoj.dev/proyectos/app-worldskills" />
   </url>
 </urlset>

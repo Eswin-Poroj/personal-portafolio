@@ -1,0 +1,34 @@
+/* Mobile: one column. Desktop: intro stays on the left, content scrolls on the right. */
+.home {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.home__content {
+  display: grid;
+  gap: var(--space-8);
+  padding-bottom: var(--space-6);
+}
+
+@media (min-width: 64rem) {
+  .home {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    column-gap: var(--space-8);
+  }
+
+  .home__content {
+    padding-top: var(--space-8);
+  }
+}
+
+/* Shared section heading: plain, sentence case, no eyebrow. */
+.section__title {
+  margin-bottom: var(--space-5);
+  font-size: var(--step-2);
+}
+
+.home__footer {
+  font-size: var(--step--2);
+}

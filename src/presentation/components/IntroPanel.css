@@ -1,0 +1,143 @@
+.intro {
+  display: grid;
+  gap: var(--space-4);
+  padding-block: var(--space-7) var(--space-5);
+}
+
+.intro__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+/* Small, quiet, always in the same corner: findable without competing with the name. */
+.language-switch {
+  flex-shrink: 0;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: var(--step--2);
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 150ms, color 150ms;
+}
+
+.language-switch:hover {
+  border-color: var(--accent);
+}
+
+.intro__id {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.intro__avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  outline: 2px solid var(--line);
+  outline-offset: 2px;
+}
+
+.intro__name {
+  font-size: var(--step-4);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.intro__role {
+  margin-top: var(--space-1);
+  color: var(--text);
+  font-size: var(--step-1);
+  font-weight: 500;
+}
+
+.intro__tagline {
+  max-width: 24rem;
+  font-size: var(--step-0);
+}
+
+.intro__location {
+  font-size: var(--step--2);
+}
+
+/* Mobile: the page is short enough to scroll; the section list only earns its place on desktop. */
+.intro__nav {
+  display: none;
+}
+
+.intro__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  margin-top: var(--space-2);
+}
+
+.intro__links {
+  display: flex;
+  gap: var(--space-4);
+  padding: 0;
+  list-style: none;
+  font-size: var(--step--1);
+}
+
+@media (min-width: 64rem) {
+  .intro {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    grid-template-rows: auto auto auto 1fr auto;
+    align-content: start;
+    padding-block: var(--space-8) var(--space-7);
+  }
+
+  .intro__nav {
+    display: block;
+    margin-top: var(--space-6);
+  }
+
+  .intro__nav ul {
+    display: grid;
+    gap: var(--space-1);
+    padding: 0;
+    list-style: none;
+  }
+
+  .intro__nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding-block: var(--space-2);
+    color: var(--text-muted);
+    font-size: var(--step--1);
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 200ms;
+  }
+
+  /* "You are here": a small jade dot that fills in for the section being read. */
+  .intro__nav a::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1.5px solid var(--line);
+    transition: background-color 200ms, border-color 200ms, transform 200ms var(--ease-out);
+  }
+
+  .intro__nav a:hover,
+  .intro__nav a[aria-current='true'] {
+    color: var(--text);
+  }
+
+  .intro__nav a[aria-current='true']::before {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: scale(1.25);
+  }
+}

@@ -8,19 +8,25 @@
     <meta name="keywords" content="Eswin Poroj, portafolio, desarrollador full stack, inteligencia artificial, React, FastAPI, Guatemala" />
     <meta name="author" content="Eswin Poroj" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#ad4d25" />
+    <meta name="theme-color" content="#112520" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Eswin Poroj - Portfolio" />
-    <meta property="og:title" content="Eswin Poroj | Full-Stack Developer + AI Builder" />
-    <meta property="og:description" content="Construyo software que resuelve problemas reales: React, FastAPI, automatizaciones y agentes de IA con impacto medible." />
-    <meta property="og:image" content="/assets/images/events/devfest-1.webp" />
+    <meta property="og:site_name" content="Eswin Poroj" />
+    <meta property="og:title" content="Eswin Poroj | Tech Lead e ingeniero de IA" />
+    <meta property="og:description" content="Construyo asistentes de IA que llevan servicios bancarios a WhatsApp." />
+    <meta property="og:locale" content="es_GT" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:image" content="/img/aibuilders-grupo-1200.webp" />
     <meta property="og:url" content="https://eswinporoj.dev/" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Eswin Poroj | Full-Stack Developer + AI Builder" />
-    <meta name="twitter:description" content="Portafolio de proyectos reales en desarrollo web e inteligencia artificial aplicada." />
-    <meta name="twitter:image" content="/assets/images/events/devfest-1.webp" />
+    <meta name="twitter:title" content="Eswin Poroj | Tech Lead e ingeniero de IA" />
+    <meta name="twitter:description" content="Construyo asistentes de IA que llevan servicios bancarios a WhatsApp." />
+    <meta name="twitter:image" content="/img/aibuilders-grupo-1200.webp" />
 
     <link rel="canonical" href="https://eswinporoj.dev/" />
     <link rel="manifest" href="/site.webmanifest" />
@@ -30,29 +36,24 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Eswin Poroj",
-        "jobTitle": "Full-Stack Developer & AI Builder",
-        "description": "Desarrollador enfocado en producto, automatizaciones y agentes de IA.",
+        "jobTitle": "Tech Lead e ingeniero de IA",
+        "description": "Tech Lead en Carla.money. Construye asistentes de IA que llevan servicios bancarios a WhatsApp.",
+        "knowsLanguage": ["quc", "es", "en"],
         "url": "https://eswinporoj.dev/",
         "sameAs": [
           "https://github.com/Eswin-Poroj",
           "https://linkedin.com/in/eswin-poroj",
-          "https://twitter.com/porojcastro"
+          "https://x.com/PorojCastro"
         ]
       }
     </script>
 
     <script>
-      (function updateSeoUrls() {
-        var currentUrl = window.location.origin + window.location.pathname;
-        var canonical = document.querySelector('link[rel="canonical"]');
-        var ogUrl = document.querySelector('meta[property="og:url"]');
-
-        if (canonical) canonical.setAttribute('href', currentUrl);
-        if (ogUrl) ogUrl.setAttribute('content', currentUrl);
-      })();
+      // Before React loads: the right language from the first paint (screen readers, translation prompts).
+      if (/^\/en(\/|$)/.test(window.location.pathname)) document.documentElement.lang = 'en';
     </script>
 
-    <title>Eswin Poroj | Full-Stack Developer + AI Builder</title>
+    <title>Eswin Poroj | Tech Lead e ingeniero de IA</title>
   </head>
   <body>
     <div id="root"></div>
